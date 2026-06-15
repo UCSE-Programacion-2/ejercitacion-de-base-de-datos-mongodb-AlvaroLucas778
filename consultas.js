@@ -1,5 +1,4 @@
-/* 
-  Ejercitación: Consultas Raw en MongoDB
+/* Ejercitación: Consultas Raw en MongoDB
 
   Escribe en cada variable el objeto JSON/BSON de búsqueda, modificación o ordenamiento
   que utilizarías en MongoDB Compass o Atlas.
@@ -9,54 +8,57 @@
 */
 
 // 1. Búsqueda exacta: Escribe el filtro para encontrar a los equipos del continente "Europa".
-const buscarEuropa = {
-  // Tu código aquí
+const buscarEuropa = { 
+  continente: "Europa" 
 };
 
 // 2. Búsqueda parcial ($in): Filtra los equipos que pertenezcan al grupo "C" o "F".
-const buscarGruposCOF = {
-  // Tu código aquí
+const buscarGruposCOF = { 
+  grupo: { "$in": ["C", "F"] } 
 };
 
 // 3. Búsqueda parcial ($regex): Filtra los equipos cuyo técnico contenga la palabra "Lionel" (sin importar mayúsculas/minúsculas).
-const buscarTecnicoLionel = {
-  // Tu código aquí
+const buscarTecnicoLionel = { 
+  tecnico: { $regex: "Lionel", $options: "i" } 
 };
 
 // 4. Búsqueda con operador $gt: Filtra los equipos que tengan estrictamente más de 1 "campeonatos_mundiales".
-const buscarMasDeUnMundial = {
-  // Tu código aquí
+const buscarMasDeUnMundial = { 
+  campeonatos_mundiales: { $gt: 1 } 
 };
 
-// 3. Búsqueda en subdocumentos ($gte): Filtra los equipos donde el rendimiento tenga "goles_a_favor" mayor o igual a 15.
-const buscarGolesAFavor = {
-  // Tu código aquí
+// 5. Búsqueda en subdocumentos ($gte): Filtra los equipos donde el rendimiento tenga "goles_a_favor" mayor o igual a 15.
+const buscarGolesAFavor = { 
+  "rendimiento.goles_a_favor": { $gte: 15 } 
 };
 
 // 6. Búsqueda en Arreglos: Filtra los equipos que tengan al menos un jugador que juegue en el "Paris Saint-Germain".
-const buscarJugadoresPSG = {
-  // Tu código aquí
+const buscarJugadoresPSG = { 
+  "jugadores.club_actual": "Paris Saint-Germain" 
 };
 
 // 7. Operadores Lógicos ($or): Filtra equipos que pertenezcan al grupo "F" O que sean del continente "Sudamérica".
-const buscarGrupoFOAmerica = {
-  // Tu código aquí
+const buscarGrupoFOAmerica = { 
+  $or: [
+    { grupo: "F" },
+    { continente: "Sudamérica" }
+  ] 
 };
 
 // 8. Búsqueda exacta (Rivales de Argentina): Filtra los equipos que pertenezcan al grupo "J".
-const buscarGrupoJ = {
-  // Tu código aquí
+const buscarGrupoJ = { 
+  grupo: "J" 
 };
 
 // 9. Ordenamiento (Sort): Escribe el objeto para ordenar los resultados por "rendimiento.ganados" de forma descendente (del mayor al menor).
-const ordenarPorGanados = {
-  // Tu código aquí
+const ordenarPorGanados = { 
+  "rendimiento.ganados": "desc" 
 };
 
 // 10. Modificación ($set): Escribe el OPERADOR de actualización necesario para cambiar el nombre del "tecnico" a "Lionel Scaloni (Campeón)". 
 // Nota: Solo el operador, no incluyas el filtro.
-const actualizarTecnicoCampeon = {
-  // Tu código aquí
+const actualizarTecnicoCampeon = { 
+  $set: { tecnico: "Lionel Scaloni (Campeón)" } 
 };
 
 module.exports = {
